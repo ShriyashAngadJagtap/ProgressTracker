@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Progress Dashboard | Web Development Mentoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="mentor-info">
+                    <h1>Web Development Mentoring Dashboard</h1>
+                    <p>Mentor: <span class="mentor-name">Shriyash Jagtap</span></p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="addStudentBtn">
+                        <i class="fas fa-user-plus"></i> Add Student
+                    </button>
+                    <button class="btn btn-secondary" id="addSubjectBtn">
+                        <i class="fas fa-plus"></i> Add Subject
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overall Progress Section -->
+        <section class="overview-section">
+            <div class="stats-grid">
+                <div class="stat-card overall-progress">
+                    <div class="stat-header">
+                        <h3>Overall Progress</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="percentage" id="overallPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Subjects</h3>
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="count" id="totalSubjects">0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Completed Subjects</h3>
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="count" id="completedSubjects">0</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Students</h3>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="count" id="totalStudents">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Management Section -->
+        <section class="students-section">
+            <div class="section-header">
+                <h2>Student Management</h2>
+                <p>Manage your students and their individual progress</p>
+            </div>
+            
+            <div class="students-grid" id="studentsGrid">
+                <!-- Student cards will be dynamically generated here -->
+            </div>
+        </section>
+
+        <!-- Progress Chart Section -->
+        <section class="chart-section">
+            <div class="chart-container">
+                <h3>Progress Overview</h3>
+                <canvas id="progressChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Subjects Progress Section -->
+        <section class="subjects-section">
+            <div class="section-header">
+                <h2>Subject Progress</h2>
+                <p>Track individual technology and subject progress</p>
+            </div>
+            
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Subject cards will be dynamically generated here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal" id="addStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button class="close-btn" id="closeStudentModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addStudentForm">
+                    <div class="input-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="e.g., John Doe, Sarah Smith" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="studentEmail">Email (Optional)</label>
+                        <input type="email" id="studentEmail" placeholder="student@example.com">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelStudentBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Subject Modal -->
+    <div class="modal" id="addSubjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Subject</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addSubjectForm">
+                    <div class="input-group">
+                        <label for="subjectName">Subject Name</label>
+                        <input type="text" id="subjectName" placeholder="e.g., React.js, Node.js, MongoDB" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="subjectIcon">Icon (Font Awesome class)</label>
+                        <input type="text" id="subjectIcon" placeholder="e.g., fab fa-react, fas fa-database" value="fas fa-code">
+                    </div>
+                    <div class="input-group">
+                        <label for="subjectColor">Color Theme</label>
+                        <select id="subjectColor">
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="purple">Purple</option>
+                            <option value="orange">Orange</option>
+                            <option value="red">Red</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="teal">Teal</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Subject</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Progress Modal -->
+    <div class="modal" id="editStudentProgressModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Edit Student Progress</h3>
+                <button class="close-btn" id="closeStudentProgressModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="student-info-header">
+                    <h4 id="editingStudentName">Student Name</h4>
+                </div>
+                <form id="editStudentProgressForm">
+                    <div class="subjects-progress-grid" id="subjectsProgressGrid">
+                        <!-- Subject progress inputs will be dynamically generated here -->
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelStudentEditBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update All Progress</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Progress Modal -->
+    <div class="modal" id="editProgressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Progress</h3>
+                <button class="close-btn" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editProgressForm">
+                    <div class="input-group">
+                        <label for="progressValue">Progress Percentage</label>
+                        <div class="percentage-input">
+                            <input type="range" id="progressSlider" min="0" max="100" value="0">
+                            <input type="number" id="progressValue" min="0" max="100" value="0">
+                            <span>%</span>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Progress</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+      <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3 class="footer-title"> Developer Shriyash Jagtap</h3>
+
+        </div>
+
+    </div>
+  </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
